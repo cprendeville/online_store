@@ -1,0 +1,31 @@
+<h1>Welcome to Our Online Store</h1>
+
+<div style="margin-bottom: 25px; display: flex; gap: 20px; align-items: center;">
+  <%= link_to "View My Wishlist", favorites_path, style: "font-weight: bold; color: green;" %>
+</div>
+
+<%= form_with url: root_path, method: :get, local: true, style: "margin-bottom: 30px;" do |f| %>
+  <div style="display: flex; gap: 10px;">
+    <%= f.text_field :search, value: params[:search], placeholder: "Search products by name...", style: "padding: 8px; width: 300px;" %>
+    <%= f.submit "Search", style: "padding: 8px 15px;" %>
+    <% if params[:search].present? %>
+      <%= link_to "Clear", root_path, style: "padding: 8px; color: red; text-decoration: none;" %>
+    <% end %>
+  </div>
+<% end %>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px;">
+  <% if @products.empty? %>
+    <p>No products found matching "<%= params[:search] %>".</p>
+  <% else %>
+    <% @products.each do |product| %>
+      <div style="border: 1px solid #ccc; padding: 15px; width: 200px; border-radius: 5px;">
+        <h3><%= link_to product.name, product_path(product) %></h3>
+        <p><%= truncate(product.description, length: 60) %></p>
+        <p><strong>Price:</strong> <%= number_to_currency(product.price) %></p>
+        
+        <%= link_to "View Details", product_path(product) %>
+      </div>
+    <% end %>
+  <% end %>
+</div>

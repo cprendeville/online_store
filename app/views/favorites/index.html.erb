@@ -1,0 +1,21 @@
+<h1>Your Personal Wishlist</h1>
+
+<% if @favorite_products.empty? %>
+  <p>Your wishlist is currently empty. <%= link_to "Browse products", root_path %> to find items you love!</p>
+<% else %>
+  <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+    <% @favorite_products.each do |product| %>
+      <div style="border: 1px solid #ccc; padding: 15px; width: 200px; border-radius: 5px;">
+        <h3><%= link_to product.name, product_path(product) %></h3>
+        <p><strong>Price:</strong> <%= number_to_currency(product.price) %></p>
+        
+        <%# Grab the connection record to support deletion %>
+        <% favorite = current_user.favorites.find_by(product_id: product.id) %>
+        <%= button_to "Remove", favorite_path(favorite), method: :delete %>
+      </div>
+    <% end %>
+  </div>
+<% end %>
+
+<br><br>
+<%= link_to "Back to Storefront", root_path %>

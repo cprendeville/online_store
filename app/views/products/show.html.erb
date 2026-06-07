@@ -1,0 +1,22 @@
+<h1><%= @product.name %></h1>
+
+<p><strong>Price:</strong> <%= number_to_currency(@product.price) %></p>
+<p><strong>Description:</strong></p>
+<p><%= @product.description %></p>
+
+<div style="margin-top: 20px; display: flex; gap: 15px; align-items: center;">
+  <% if logged_in? %>
+    <% if current_user.favorite_products.include?(@product) %>
+      <%# Find the specific favorite record so we can delete it %>
+      <% favorite = current_user.favorites.find_by(product_id: @product.id) %>
+      <%= button_to "❤️ Remove from Wishlist", favorite_path(favorite), method: :delete %>
+    <% else %>
+      <%= button_to "🤍 Add to Wishlist", favorites_path(product_id: @product.id), method: :post %>
+    <% end %>
+  <% else %>
+    <p><em><%= link_to "Log in", login_path %> to add this item to your wishlist.</em></p>
+  <% end %>
+</div>
+
+<br><br>
+<%= link_to "Back to Storefront", root_path %>
